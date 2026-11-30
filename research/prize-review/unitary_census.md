@@ -28,3 +28,13 @@ $$
 I cross-checked the output with a second enumeration. It generated powerful integers by recursive prime powers. For each integer it counted every node in the full splitting tree $p\mapsto\mathrm{factors}(p+1)$ for odd $p$, leaving twos as terminal nodes. The node-count vector for $p$ exceeds the vector for $p+1$ by exactly one unit at $p$. Thus after subtracting the trees on the two sides for the prescribed components, the residual vector must be zero at two and the repeated primes, and zero or one elsewhere. Both computations reproduced all four counts and the same five values.
 
 [Reproducible census](unitary_census.py) · [Erdős 1052](https://www.erdosproblems.com/1052) · [Related earlier work on bounded source components](https://arxiv.org/abs/2605.20475)
+
+## Classification by prime support
+
+The complete von Känel–Matschke abc tables give a second classification. If every prime dividing $n$ is at most 53, **or** if $\operatorname{rad}(n)\le10^7$, the unitary perfect numbers are exactly $6,60,90,87360$. This removes the previous bounds on both $a$ and $C$ in these two regimes.
+
+Every unitary perfect number is even. For an odd $n>1$, the 2-adic valuation of its product of unitary divisor factors would have to equal one, forcing a single odd prime-power component $v$ and then $v+1=2v$, impossible. The integer one also fails. For each component $b=p^e$ of an even solution, $b+1$ divides $2n$, so the radical of the coprime sum $1+b=b+1$ divides $\operatorname{rad}(n)$. Each component, including $2^a$, must therefore occur in the appropriate published table. In the 53-smooth case this restricts $a$ to $1,2,3,4,5,6,7,9,10$. In the radical case it restricts $a$ to $1$ through $22$, or $27$.
+
+The linked script enumerates the allowed binary exponents and all subsets of allowed repeated odd prime powers, with at most one exponent per prime. In the bounded-radical run it prunes when the least common multiple of their mandatory radicals exceeds the cap. The completion and final prime-support test give the four values above. Respectively 1,399,680 and 10,071 parameter pairs entered the additive filter, and 277,252 and 2,524 passed it. The two regimes overlap. Run the script with the two data paths in the same order as the Beal checker.
+
+[Support checker](unitary_tables.py) · [Data links and provenance](beal_tables.md)
